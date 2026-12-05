@@ -1,13 +1,11 @@
 > Bienvenue dans **AutoMaint** !
-> cette a
-> Bonne lecture et bonne découverte !
 > # AutoMaint — Gestion d'un atelier de maintenance de voitures
 
-Application de bureau écrite en langage C, avec une fenêtre graphique faite avec GTK 3.
+Application de bureau écrite en **langage C**, avec une fenêtre graphique faite avec **GTK 3**.
 
 Elle simule un atelier : on enregistre des voitures, on déclare leurs pannes, on donne chaque réparation à un mécanicien, puis la voiture est payée et quitte l'atelier.
 
-Le but du projet est aussi d'apprendre les structures de données: chaque besoin utilise la structure la plus adaptée.
+Le but du projet est aussi d'apprendre les **structures de données** : chaque besoin utilise la structure la plus adaptée.
 
 ---
 
@@ -24,6 +22,7 @@ Le but du projet est aussi d'apprendre les structures de données: chaque besoin
 **Les couleurs des voitures :**
 
 | Couleur | Signification |
+|---|---|
 | Orange | En révision |
 | Rouge | En panne |
 | Vert | Réparée, prête à être payée |
@@ -83,11 +82,12 @@ Le but du projet est aussi d'apprendre les structures de données: chaque besoin
 ## 3. Les structures de données
 
 | Structure | Rôle dans le projet | Fichier |
-| **Tableau** | Garde les voitures du parc (100 au maximum) | machine.c |
-| **Arbre binaire de recherche (ABR)** | Trouve une voiture rapidement avec son ID | NoeudABR.c |
-| **Liste chaînée** | Garde les demandes de réparation et le journal | demande.c, journal.c |
-| **File prioritaire** | Décide quelle réparation traiter en premier | file.c |
-| **Pile** | Permet d'annuler la dernière réparation lancée | pile.c|
+|---|---|---|
+| **Tableau** | Garde les voitures du parc (100 au maximum) | `machine.c` |
+| **Arbre binaire de recherche (ABR)** | Trouve une voiture rapidement avec son ID | `NoeudABR.c` |
+| **Liste chaînée** | Garde les demandes de réparation et le journal | `demande.c`, `journal.c` |
+| **File prioritaire** | Décide quelle réparation traiter en premier | `file.c` |
+| **Pile** | Permet d'annuler la dernière réparation lancée | `pile.c` |
 
 **Où chacune est utilisée :**
 
@@ -102,6 +102,7 @@ Le but du projet est aussi d'apprendre les structures de données: chaque besoin
 ## 4. Les opérations principales
 
 | Opération | Exemples dans le programme |
+|---|---|
 | **Ajout** | Ajouter une voiture, créer une demande, ajouter une ligne au journal |
 | **Suppression** | Retirer une voiture payée, sortir une demande de la file, annuler un traitement |
 | **Modification** | Changer la couleur d'une voiture, assigner un mécanicien, faire avancer le minuteur |
@@ -119,8 +120,9 @@ Le but du projet est aussi d'apprendre les structures de données: chaque besoin
 Ces fonctionnalités ne sont ni des ajouts, ni des suppressions, ni des modifications, ni des recherches de données. Elles rendent l'application automatique, claire et agréable à utiliser. Toutes sont dans `automaint_voitures.c`.
 
 | Fonctionnalité | Ce qu'elle fait | Fonction(s) dans le programme |
-| **Minuteur automatique** | Chaque seconde, fait baisser le temps restant des réparations en cours. À zéro, la voiture passe au vert. | tick_minuteurs (lancée dans main avec g_timeout_add(1000, ...)) |
-| **Messages de dialogue** | Affiche une fenêtre quand une voiture est prête, quand un traitement est annulé, et un remerciement après le paiement. | afficher_dialogue |
+|---|---|---|
+| **Minuteur automatique** | Chaque seconde, fait baisser le temps restant des réparations en cours. À zéro, la voiture passe au vert. | `tick_minuteurs` (lancée dans `main` avec `g_timeout_add(1000, ...)`) |
+| **Messages de dialogue** | Affiche une fenêtre quand une voiture est prête, quand un traitement est annulé, et un remerciement après le paiement. | `afficher_dialogue` |
 | **Voitures dessinées** | Dessine l'image de la voiture selon son état (rouge, orange ou vert) avec du SVG. | `creer_image_voiture`, `image_voiture` |
 | **Surbrillance de la voiture modifiée** | Met la voiture en évidence pendant 3,5 secondes. | `signaler_machine`, `fin_flash_machine` |
 | **Bannière « Dernière modification »** | Affiche la dernière action et change de couleur pendant 1,5 seconde. | `noter`, `fin_flash_banner` |
@@ -150,7 +152,7 @@ constant.c / .h        Modèles, mécaniciens, problèmes, couleurs
 README.md              Ce fichier
 ```
 
-Les fichiers .h décrivent ce qui existe. Les fichiers .c contiennent le code.
+Les fichiers `.h` décrivent ce qui existe. Les fichiers `.c` contiennent le code.
 
 ---
 
@@ -161,23 +163,30 @@ Les fichiers .h décrivent ce qui existe. Les fichiers .c contiennent le code.
 1. Installer [MSYS2](https://www.msys2.org/).
 2. Ouvrir **MSYS2 MinGW64** (l'icône bleue).
 3. Installer GTK et le compilateur (une seule fois) :
-   
+   ```
    pacman -S mingw-w64-x86_64-gtk3 mingw-w64-x86_64-pkg-config mingw-w64-x86_64-gcc
-
+   ```
 4. Aller dans le dossier du projet :
-   
+   ```
    cd "/c/chemin/vers/le/projet"
-   
+   ```
 5. Compiler et lancer :
-   
+   ```
    gcc -g automaint_voitures.c NoeudABR.c machine.c demande.c pile.c file.c journal.c constant.c -o automaint_voitures.exe $(pkg-config --cflags --libs gtk+-3.0) -Wall && ./automaint_voitures.exe
-   
+   ```
 
 ### Sous Linux (Debian / Ubuntu)
+
+```
 sudo apt install build-essential pkg-config libgtk-3-dev
 gcc -g automaint_voitures.c NoeudABR.c machine.c demande.c pile.c file.c journal.c constant.c -o automaint_voitures $(pkg-config --cflags --libs gtk+-3.0) -Wall
 ./automaint_voitures
+```
+
+---
 
 ## 8. Technologies
+
 - Langage **C**
 - **GTK 3** pour la fenêtre
+   Bonne lecture et bonne découverte !
